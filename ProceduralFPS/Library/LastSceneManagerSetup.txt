@@ -1,0 +1,5 @@
+sceneSetups:
+- path: Assets/COMP2007 CW2/COMP2007 CW2.unity
+  isLoaded: 1
+  isActive: 1
+  isSubScene: 0

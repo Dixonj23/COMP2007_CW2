@@ -1,0 +1,76 @@
+# Blender MTL File: 'untitled.blend'
+# Material Count: 6
+
+newmtl Emmsive
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd TEXTURE ATLAS.png
+map_Ke ref.png
+map_d TEXTURE ATLAS.png
+
+newmtl GLASS_BUILDING
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Bump Building Normal.png
+map_Kd Building.png
+map_Ns Building Roughness.png
+
+newmtl Interior
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 1
+map_Kd interior\\baked.png
+map_Ke interior\\light bake.png
+
+newmtl Red_Beam
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd Light beam.png
+map_Ke Light beam.png
+map_d Light beam.png
+
+newmtl Trimsheet
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Bump BuildingTrimsheetNormal.png
+map_Kd BuildingTrimsheet.png
+map_Ns BuildingTrimsheet Roughness.png
+
+newmtl temp
+Ns 412.423204
+Ka 1.000000 1.000000 1.000000
+Kd 0.358838 0.358838 0.358838
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
