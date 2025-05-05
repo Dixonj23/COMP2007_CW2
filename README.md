@@ -8,3 +8,6 @@ while engaging in daring maneuvers to escape or kill various creatures.
 
 This github holds a simple tutorial varient that only includes the base mechanics for interaction, the inventory and movement.
 It uses various assets both created by myself and imported from sketchfab under the free use license.
+
+
+Itch.io Link: https://dixonj23.itch.io/comp2007-cw2
