@@ -14,8 +14,8 @@ public class PlayerInventory : MonoBehaviour
     public Transform leftHandSocket;  // where items get attached
     public Transform rightHandSocket;
 
-    private GameObject equippedLeftItem;
-    private GameObject equippedRightItem;
+    public GameObject equippedLeftItem;
+    public GameObject equippedRightItem;
 
     public DualSwinging DualSwinging;
 
@@ -34,6 +34,7 @@ public class PlayerInventory : MonoBehaviour
         HandleLeftHandInput();
         HandleRightHandInput();
     }
+
 
     void HandleLeftHandInput()
     {
@@ -120,11 +121,29 @@ public class PlayerInventory : MonoBehaviour
 
             // Activate the item and set it in the appropriate position
             itemToEquip.SetActive(true);
+            equippedLeftItem = itemToEquip;
 
             // Position the item correctly in the hand (optional)
             itemToEquip.transform.SetParent(leftHandSocket);
-            itemToEquip.transform.localPosition = Vector3.zero;
-            itemToEquip.transform.localRotation = Quaternion.identity;
+
+            // After setting the item’s parent
+            Transform grip = itemToEquip.transform.Find("Grip");
+
+            if (grip != null)
+            {
+                itemToEquip.transform.position = leftHandSocket.position;
+                itemToEquip.transform.rotation = leftHandSocket.rotation;
+
+                // Offset by the local position/rotation of the grip
+                itemToEquip.transform.position -= (grip.position - itemToEquip.transform.position);
+                itemToEquip.transform.rotation = grip.rotation;
+            }
+            else
+            {
+                // fallback: just snap to zero
+                itemToEquip.transform.localPosition = Vector3.zero;
+                itemToEquip.transform.localRotation = Quaternion.identity;
+            }
 
 
             if (itemToEquip.name == "Grapple Gun L")
@@ -199,11 +218,28 @@ public class PlayerInventory : MonoBehaviour
 
             // Activate the item and set it in the appropriate position
             itemToEquip.SetActive(true);
+            equippedRightItem = itemToEquip;
 
             // Position the item correctly in the hand (optional)
             itemToEquip.transform.SetParent(rightHandSocket);
-            itemToEquip.transform.localPosition = Vector3.zero;
-            itemToEquip.transform.localRotation = Quaternion.identity;
+            // After setting the item’s parent
+            Transform grip = itemToEquip.transform.Find("Grip");
+
+            if (grip != null)
+            {
+                itemToEquip.transform.position = rightHandSocket.position;
+                itemToEquip.transform.rotation = rightHandSocket.rotation;
+
+                // Offset by the local position/rotation of the grip
+                itemToEquip.transform.position -= (grip.position - itemToEquip.transform.position);
+                itemToEquip.transform.rotation = grip.rotation;
+            }
+            else
+            {
+                // fallback: just snap to zero
+                itemToEquip.transform.localPosition = Vector3.zero;
+                itemToEquip.transform.localRotation = Quaternion.identity;
+            }
 
 
             if (itemToEquip.name == "Grapple Gun R")
@@ -260,6 +296,7 @@ public class PlayerInventory : MonoBehaviour
             }
         }
     }
+
 
 
 }

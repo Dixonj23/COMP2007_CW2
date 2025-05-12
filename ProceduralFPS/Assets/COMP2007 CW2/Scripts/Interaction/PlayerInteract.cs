@@ -20,10 +20,15 @@ public class PlayerInteract : MonoBehaviour
     private LayerMask mask;
     private PlayerUI playerUI;
 
+    public GameObject inventoryManager;
+    private PlayerInventory playerInventory;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         playerUI = GetComponent < PlayerUI>();
+
+        playerInventory = inventoryManager.GetComponent<PlayerInventory>();
     }
 
     // Update is called once per frame
@@ -42,8 +47,22 @@ public class PlayerInteract : MonoBehaviour
 
                 if (Input.GetKey(interactKey) && Time.time >= lastInteractTime + interactCooldown)
                 {
-                    interactable.BaseInteract();
-                    lastInteractTime = Time.time;
+
+                    if ((playerInventory.equippedLeftItem != null && playerInventory.equippedLeftItem.name == "Left Hand") || 
+                        (playerInventory.equippedRightItem != null && playerInventory.equippedRightItem.name == "Right Hand"))
+                    {
+
+                        interactable.BaseInteract();
+                        lastInteractTime = Time.time;
+                    }
+                    
+                    else if (playerInventory.equippedLeftItem == null && playerInventory.equippedRightItem == null)
+                    {
+                        interactable.BaseInteract();
+                        lastInteractTime = Time.time;
+                    }
+                    
+                    
                 }
             }
        }
